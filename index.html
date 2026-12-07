@@ -2081,6 +2081,42 @@
                 </label>
             </div>
 
+            <!-- 🎨 写真1枚目の外壁色・サイディング質感完全固定スイッチ -->
+            <div class="switch-container">
+                <div class="switch-info">
+                    <span class="switch-label" style="color: var(--primary);">
+                        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+                            <path d="M12 2.69l5.66 5.66a8 8 0 1 1-11.31 0z"/>
+                        </svg>
+                        🎨 写真1枚目の外壁色・サイディング質感を忠実に固定
+                    </span>
+                    <span class="switch-subtext">元写真・CADパースの外壁塗装色やサイディングの色彩・素材感を100%変更せずに維持します。</span>
+                </div>
+                <label class="toggle-switch">
+                    <input type="checkbox" id="exteriorColorLockToggle" checked onchange="generatePrompt()">
+                    <span class="slider"></span>
+                </label>
+            </div>
+
+            <!-- 🖼️ 写真2枚目の外構デザインを適用スイッチ -->
+            <div class="switch-container">
+                <div class="switch-info">
+                    <span class="switch-label" style="color: var(--toggle-active);">
+                        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+                            <rect x="3" y="3" width="18" height="18" rx="2" ry="2"/>
+                            <circle cx="8.5" cy="8.5" r="1.5"/>
+                            <polyline points="21 15 16 10 5 21"/>
+                        </svg>
+                        🖼️ 写真2枚目の外構デザインを適用（マルチ画像参照）
+                    </span>
+                    <span class="switch-subtext">Google Flow等の2枚参照時用。Image 1（建物）に、Image 2（理想の外構・アプローチ・植栽）を忠実に移植します。</span>
+                </div>
+                <label class="toggle-switch">
+                    <input type="checkbox" id="exteriorMultiImageToggle" onchange="toggleExteriorMultiImage()">
+                    <span class="slider"></span>
+                </label>
+            </div>
+
             <!-- 破風・軒天こだわり指定スイッチ -->
             <div class="switch-container">
                 <div class="switch-info">
@@ -2100,7 +2136,7 @@
 
             <!-- 連動して表示される破風・軒天詳細プルダウン -->
             <div class="input-group slide-down" id="eavesSelectorGroup">
-                <label for="exteriorEaves">③ 軒天・破風・鼻隠し (Soffits & Fascias Accent)</label>
+                <label for="exteriorEaves">🏠 軒天・破風・鼻隠し (Soffits & Fascias Accent)</label>
                 <div class="select-wrapper">
                     <select id="exteriorEaves" onchange="generatePrompt()">
                         <option value="accent matte black roof soffits and fascia boards" data-desc="【一番人気】軒裏と破風・鼻隠しを全てシックな艶消し黒で統一し、シャープな輪郭を作ります。">黒の軒天 ＆ 黒の破風・鼻隠し (Matte Black)</option>
@@ -2550,7 +2586,7 @@
 
             <!-- 観葉植物の量 -->
             <div class="input-group">
-                <label for="panoramaGreeneryLevel">🌿 観葉植物 of 量 (Greenery Level)</label>
+                <label for="panoramaGreeneryLevel">🌿 観葉植物の量 (Greenery Level)</label>
                 <div class="select-wrapper">
                     <select id="panoramaGreeneryLevel" onchange="generatePrompt()">
                         <option value="none" data-desc="【なし】観葉植物を一切置かず、建物の構造や美しいライン、木目の表情をスッキリ際立たせます。">なし (None)</option>
@@ -2725,15 +2761,15 @@
                 { name: "【間接照明なし】シンプルな天井照明 (No Indirect Lights)", value: "no indirect lighting, clean visible ceiling light fixtures neatly installed, basic residential illumination, standard ceiling setup with zero hidden lights", desc: "【標準・ローコスト仕様】間接照明（コーブやライン照明）を一切使わず、すっきりとした天井シーリングやシンプルな一般照明器具だけに限定します。" }
             ],
             interiorStyle: [
-                { name: "王道ナチュラル (Natural Cafe)", value: "light oak floor, white oak wood, natural linen curtains, woven rattan dining chairs, a few green indoor plants, cozy and warm organic textures", desc: "明るいオーク材、ラタン、リネンを使用。観葉植物は一鉢に限定しジャングル化を防止。" },
+                { name: "王道ナチュラル (Natural Cafe)", value: "light oak floor, white oak wood, natural linen curtains, woven rattan dining chairs, cozy and warm organic textures", desc: "明るいオーク材、ラタン、リネンを使用。観葉植物の量は設定プルダウンから自在に調整可能。" },
                 { name: "都会的シック (Modern Chic)", value: "dark walnut wood floor, dark gray stone tile accents, premium leather furniture, matte black metal details, warm indirect lighting, sophisticated urban atmosphere", desc: "ウォルナット、石目調、黒アイアンを合わせた洗練された都会的ホテルライク。" },
-                { name: "白系ミニマル (White Minimalist)", value: "seamless microcement floor, bright warm white plaster walls, minimalist white furniture, light gray fabrics, brushed nickel metallic accents, clean and bright aesthetics", desc: "シームレスモルタルの床、真っ白な漆喰、薄グレーを合わせた究極のミニマリスト。" },
+                { name: "白系ミニマル (White Minimalist)", value: "pristine bright white seamless floor completely replacing the wooden floor, smooth white microcement finish, bright warm white plaster walls, minimalist white furniture, light gray fabrics, brushed nickel metallic accents, clean and bright aesthetics", desc: "元の木の床を「真っ白なシームレス床」に張り替え、漆喰壁や白い家具と薄グレーを合わせた究極の白系ミニマリスト。" },
                 { name: "ブルックリン・インダストリアル (Brooklyn Industrial)", value: "rough concrete ceiling, reclaimed weathered wood floor, red brick accent wall, exposed iron pipes and black steel framing, vintage leather sofa, amber glass details", desc: "コンクリート、古材、赤レンガ、黒アイアンを組み合わせた無骨なブルックリン風。" },
                 { name: "流行のジャパンディ (Japandi Minimal)", value: "light ash wood, matte textured clay plaster walls, soft beige boucle fabrics, minimalist paper pendant lamp, wabi-sabi minimalist aesthetic, organic textures", desc: "北欧の機能性と日本の「和（侘び寂び）」を融合。アッシュ材、珪藻土の塗り壁、紙ランプなど。" },
                 { name: "オーガニック・モダン (Organic Modern)", value: "warm organic modern style, soft textured plaster walls, rich natural timber accents, travertine stone coffee table, raw linen fabrics, curvy minimalist furniture, warm earthy color palette", desc: "【最旬トレンド】温かみのある木目、漆喰の壁、トラバーチン石、丸みを帯びた家具を組み合わせた自然素材が主役の上品で心地よいモダン空間。" },
                 { name: "モールテックス・ミニマル (Mortex Minimal)", value: "sophisticated Mortex concrete plaster finish, seamless microcement floor, raw minimalist concrete textures, clean lines, floating wooden shelves, architectural recessed lighting", desc: "【大人気素材】ベルギー生まれの左官塗材モールテックスをベースにした、シームレスなグレーコンクリートと木の質感が織りなす究極のミニマル空間。" },
                 { name: "上品な和モダン (Modern Japanese)", value: "delicate vertical cedar wood slats, fine tatami textures, washi paper light fixtures, matte light gray clay walls, traditional modern Japanese aesthetic", desc: "繊細な木格子、上質な和紙ペンダント、砂壁調グレーを組み合わせた洗練された和風。" },
-                { name: "リゾート・ホテルライク (Luxury Resort)", value: "polished marble tile floor, premium teak wood, dark bronze accents, plush velvet fabrics, glowing linear recessed indirect lighting, high-end resort hotel look", desc: "高級リゾートホテルのような贅沢な空間。艶やかな大理石調の床、チーク材、真鍮ブロンズ、間接照明。" },
+                { name: "リゾート・ホテルライク (Luxury Resort)", value: "pristine white polished marble tile floor with subtle gray veins completely replacing the wooden floor, teak wood furniture accents, dark bronze accents, plush velvet fabrics, glowing linear recessed indirect lighting, high-end resort hotel look", desc: "高級リゾートホテルのような贅沢な空間。元の木の床を艶やかな「純白の大理石タイル」に張り替え、チーク材家具や真鍮ブロンズ、間接照明で上質に仕上げます。" },
                 { name: "大人カフェモダン (Mid-Century Cafe)", value: "warm cherry wood paneling, rich tan leather, ribbed wood partition, textured amber glass, mid-century modern furniture, cozy retro cafe vibes", desc: "温かみのあるチェリー材、キャメル革、リブ縦格子、アンバーガラスをあわせた大人カフェ風。" },
                 { name: "モノトーン・モダン (Monotone Modern)", value: "ultra-modern high-contrast monotone interior, matte black wood accents, sleek light gray concrete floor, pure white minimalist walls, tinted glass partitions, sharp architectural lines", desc: "【モノトーン・モダン】洗練された白と黒のコントラストが美しい、都会的で生活感を排除したシャープな超モダン空間。" },
                 { name: "ジャパンディの黒 (Japandi Black)", value: "moody dark Japandi aesthetic, black-stained ash wood panels, textured charcoal clay plaster walls, soft beige boucle upholstery, organic textured linen, minimalist low-profile dark furniture", desc: "【ダーク・ジャパンディ】伝統的な「墨黒」の塗り壁と黒染めのアッシュ材に、ベージュのファブリックを添えた、静寂と温もりが同居する北欧和モダン。" },
@@ -2845,7 +2881,8 @@
         let customPresets = {
             interior: [],
             exterior: [],
-            transition: []
+            transition: [],
+            panorama: []
         };
 
         let activeTab = 'interior';
@@ -2893,6 +2930,7 @@
                     if (parsed.interior) customPresets.interior = parsed.interior;
                     if (parsed.exterior) customPresets.exterior = parsed.exterior;
                     if (parsed.transition) customPresets.transition = parsed.transition;
+                    if (parsed.panorama) customPresets.panorama = parsed.panorama;
                 }
             } catch (e) {
                 console.error("LocalStorage load error:", e);
@@ -3261,6 +3299,19 @@
             generatePrompt();
         }
 
+        function toggleExteriorMultiImage() {
+            const toggle = document.getElementById('exteriorMultiImageToggle');
+            const landscapeDesc = document.getElementById('exteriorLandscape-desc');
+            if (toggle && toggle.checked) {
+                if (landscapeDesc) {
+                    landscapeDesc.innerHTML = `<span style="color: var(--toggle-active); font-weight: 700;">★ 写真2枚目（Image 2）の外構・駐車場・植栽・フェンスをそのまま完全移植します。</span>`;
+                }
+            } else {
+                updateDescriptions();
+            }
+            generatePrompt();
+        }
+
         function saveCurrentAsPreset() {
             const name = prompt("この組み合わせ（お気に入り設定）に名前を付けてください：\n（例：都城モデルLDK, 木目軒天モダン外観 など）");
             if (!name) return;
@@ -3289,6 +3340,8 @@
                     exteriorLandscape: document.getElementById('exteriorLandscape').value,
                     exteriorBackground: document.getElementById('exteriorBackground').value,
                     shapeLockToggle: document.getElementById('shapeLockToggle').checked,
+                    exteriorColorLockToggle: document.getElementById('exteriorColorLockToggle').checked,
+                    exteriorMultiImageToggle: document.getElementById('exteriorMultiImageToggle').checked,
                     eavesDetailToggle: document.getElementById('eavesDetailToggle').checked,
                     exteriorEaves: document.getElementById('exteriorEaves').value,
                     exteriorCamera: document.getElementById('exteriorCamera').value,
@@ -3305,6 +3358,14 @@
                     afterRoom: document.getElementById('afterRoom').value,
                     demolitionToggle: document.getElementById('demolitionToggle').checked,
                     transitionTargetAI: document.getElementById('transitionTargetAI').value
+                };
+            } else if (activeTab === 'panorama') {
+                data = {
+                    panoramaRoomType: document.getElementById('panoramaRoomType').value,
+                    panoramaLight: document.getElementById('panoramaLight').value,
+                    panoramaLightingPlan: document.getElementById('panoramaLightingPlan').value,
+                    panoramaStyle: document.getElementById('panoramaStyle').value,
+                    panoramaGreeneryLevel: document.getElementById('panoramaGreeneryLevel').value
                 };
             }
 
@@ -3377,6 +3438,13 @@
                 if (data.hasOwnProperty('shapeLockToggle')) {
                     document.getElementById('shapeLockToggle').checked = data.shapeLockToggle;
                 }
+                if (data.hasOwnProperty('exteriorColorLockToggle')) {
+                    document.getElementById('exteriorColorLockToggle').checked = data.exteriorColorLockToggle;
+                }
+                if (data.hasOwnProperty('exteriorMultiImageToggle')) {
+                    document.getElementById('exteriorMultiImageToggle').checked = data.exteriorMultiImageToggle;
+                    toggleExteriorMultiImage();
+                }
                 if (data.hasOwnProperty('eavesDetailToggle')) {
                     document.getElementById('eavesDetailToggle').checked = data.eavesDetailToggle;
                     toggleEavesSelector();
@@ -3424,6 +3492,18 @@
                     setSelectValue('transitionTargetAI', data.transitionTargetAI);
                 } else {
                     setSelectValue('transitionTargetAI', 'google-flow-video');
+                }
+            } else if (activeTab === 'panorama') {
+                setSelectValue('panoramaRoomType', data.panoramaRoomType);
+                setSelectValue('panoramaLight', data.panoramaLight);
+                if (data.hasOwnProperty('panoramaLightingPlan')) {
+                    setSelectValue('panoramaLightingPlan', data.panoramaLightingPlan);
+                }
+                setSelectValue('panoramaStyle', data.panoramaStyle);
+                if (data.hasOwnProperty('panoramaGreeneryLevel')) {
+                    setSelectValue('panoramaGreeneryLevel', data.panoramaGreeneryLevel);
+                } else {
+                    setSelectValue('panoramaGreeneryLevel', 'standard');
                 }
             }
             
@@ -3692,13 +3772,34 @@
                     lightingPlanText = `, <span class="variable">${lightingPlanVal}</span>`;
                 }
 
-                finalPrompt = `${interiorShapePrefix}${decorPrefix}Warm, cozy, photorealistic interior photograph of this modern <span class="variable">${roomVal}</span>, ${lightPrompt}${windowText}${lightingPlanText}, soft ambient shadows, highly detailed textures of <span class="variable">${styleVal}</span>, professional architectural digest portfolio photography, cozy lived-in atmosphere${cameraText}${aiOptWord}${doubleLockTag}${aspectSuffix}`;
+                const greeneryVal = document.getElementById('interiorGreeneryLevel').value;
+                const greeneryName = document.getElementById('interiorGreeneryLevel').options[document.getElementById('interiorGreeneryLevel').selectedIndex]?.text || "";
+
+                // 観葉植物の指定
+                let greeneryPrompt = "";
+                let greeneryJa = "";
+                if (greeneryVal === 'none') {
+                    greeneryPrompt = ", zero indoor plants, clean minimalist layout";
+                    greeneryJa = "［植物：なし］";
+                } else if (greeneryVal === 'minimal') {
+                    greeneryPrompt = ", a single sophisticated small green potted plant in the corner";
+                    greeneryJa = "［植物：ひかえめ］";
+                } else if (greeneryVal === 'standard') {
+                    greeneryPrompt = ", a few beautiful organic green indoor potted plants tastefully placed";
+                    greeneryJa = "［植物：標準］";
+                } else if (greeneryVal === 'lush') {
+                    greeneryPrompt = ", rich layers of lush green indoor plants, organic botanical feel, elegant indoor greenery";
+                    greeneryJa = "［植物：たっぷり］";
+                }
+
+                finalPrompt = `${interiorShapePrefix}${decorPrefix}Warm, cozy, photorealistic interior photograph of this modern <span class="variable">${roomVal}</span>, ${lightPrompt}${windowText}${lightingPlanText}, soft ambient shadows, highly detailed textures of <span class="variable">${styleVal}</span>, professional architectural digest portfolio photography, cozy lived-in atmosphere${greeneryPrompt}${cameraText}${aiOptWord}${doubleLockTag}${aspectSuffix}`;
             
                 const shapeJa = isInteriorShapeLocked ? "【元の間取り・窓の位置を厳密にロックし、】" : "";
                 const lightingPlanJa = lightingPlanName ? `（照明計画：${lightingPlanName}）` : "";
                 const cameraJa = cameraVal ? `（映像演出：${cameraName} ＆ 18mm広角・被写界深度効果）` : "（18mm広角レンズによる静止画アングル）";
                 const decorJa = decor !== 'standard' ? `［演出度：${decorName}］` : "";
-                translationText = `${shapeJa} ${lightName}のもとで、美しい${styleName}仕様の${roomName}を描き出します。${windowName}${decorJa}${lightingPlanJa}${cameraJa}（出力形式: ${targetAIName} / アスペクト比 ${aspect} 用に最適化済）`;
+                const windowJa = isWindowEnabled ? windowName : "";
+                translationText = `${shapeJa} ${lightName}のもとで、美しい${styleName}仕様の${roomName}を描き出します。${greeneryJa}${windowJa}${decorJa}${lightingPlanJa}${cameraJa}（出力形式: ${targetAIName} / アスペクト比 ${aspect} 用に最適化済）`;
 
             } else if (activeTab === 'exterior') {
                 const lightVal = document.getElementById('exteriorLight').value;
@@ -3722,8 +3823,18 @@
                 const greeneryName = document.getElementById('exteriorGreeneryLevel').options[document.getElementById('exteriorGreeneryLevel').selectedIndex]?.text || "";
 
                 const isShapeLocked = document.getElementById('shapeLockToggle').checked;
-                const shapePrefix = isShapeLocked 
-                    ? `A photorealistic architectural photograph strictly 100% identical to the input image, preserving identical house shape, identical outer wall structure, identical window coordinates with zero changes, completely unchanged building outline, ` 
+                const isColorLocked = document.getElementById('exteriorColorLockToggle') ? document.getElementById('exteriorColorLockToggle').checked : false;
+                const isMultiImage = document.getElementById('exteriorMultiImageToggle') ? document.getElementById('exteriorMultiImageToggle').checked : false;
+
+                let shapePrefix = "";
+                if (isMultiImage) {
+                    shapePrefix = "Seamlessly blend and composite the two input reference images: strictly preserve 100% identical building shape, identical architectural geometry, rooflines, and window positions from Image 1, while precisely grafting and adapting the complete exterior landscape design, concrete driveway layout, modern fencing, and garden staging from Image 2 onto the surroundings of the house, ";
+                } else if (isShapeLocked) {
+                    shapePrefix = "A photorealistic architectural photograph strictly 100% identical to the input image, preserving identical house shape, identical outer wall structure, identical window coordinates with zero changes, completely unchanged building outline, ";
+                }
+
+                const colorLockPrefix = isColorLocked 
+                    ? "strictly maintaining 100% identical exterior wall paint color, identical siding materials, and exact facade color palette from Image 1 with zero color changes, "
                     : "";
 
                 const isEavesEnabled = document.getElementById('eavesDetailToggle').checked;
@@ -3742,6 +3853,14 @@
                 const windowName = isWindowEnabled 
                     ? `（窓部分：${document.getElementById('exteriorWindowAccent').options[document.getElementById('exteriorWindowAccent').selectedIndex]?.text}）`
                     : "";
+
+                // 外構プロンプト（マルチ画像参照時はImage 2からの移植指示を合成）
+                let landscapePrompt = "";
+                if (isMultiImage) {
+                    landscapePrompt = `complete exterior landscaping and driveway composition grafted from Image 2 incorporating <span class="variable">${landscapeVal}</span>`;
+                } else {
+                    landscapePrompt = `<span class="variable">${landscapeVal}</span>`;
+                }
 
                 // 外観カメラワークとレンズ情報の自動ブレンド
                 let cameraText = "";
@@ -3826,17 +3945,33 @@
 
                 // ダメ押しのダブル・ロックタグの定義（系列位置効果による末尾固定）
                 let doubleLockTag = "";
-                if (isShapeLocked) {
+                if (isMultiImage) {
+                    doubleLockTag = ", strictly composite Image 1 and Image 2: 100% identical building architecture from Image 1, complete exterior landscaping and surroundings from Image 2";
+                    if (isColorLocked) {
+                        doubleLockTag += ", 100% identical exterior wall color and siding texture from Image 1";
+                    }
+                } else if (isShapeLocked) {
                     doubleLockTag = ", strictly 100% identical to the input image, 100% identical building shape and structural outline, unchanged architectural layout with zero additions";
+                    if (isColorLocked) {
+                        doubleLockTag += ", 100% identical original wall color preserved";
+                    }
+                } else if (isColorLocked) {
+                    doubleLockTag = ", strictly preserving 100% identical exterior wall colors and materials from the original photo";
                 }
 
-                finalPrompt = `${shapePrefix}${decorPrefix}Warm, inviting, photorealistic architectural photograph of a modern residential family house, ${eavesText}cinematic atmospheric <span class="variable">${lightVal}</span>, <span class="variable">${landscapeVal}</span>${windowText}${backgroundPrompt}, professional architectural digest feature portfolio${greeneryPrompt}${cameraText}${aiOptWord}${doubleLockTag}${aspectSuffix}`;
+                finalPrompt = `${shapePrefix}${colorLockPrefix}${decorPrefix}Warm, inviting, photorealistic architectural photograph of a modern residential family house, ${eavesText}cinematic atmospheric <span class="variable">${lightVal}</span>, ${landscapePrompt}${windowText}${backgroundPrompt}, professional architectural digest feature portfolio${greeneryPrompt}${cameraText}${aiOptWord}${doubleLockTag}${aspectSuffix}`;
             
-                const shapeJa = isShapeLocked ? "【建物の外観・構造の形を厳密にロックし、】" : "";
+                let shapeJa = "";
+                if (isMultiImage) {
+                    shapeJa = "【2枚の写真を合成：写真1から建物の形・窓位置を固定し、写真2から外構・アプローチを忠実に移植】";
+                } else if (isShapeLocked) {
+                    shapeJa = "【建物の外観・構造の形を厳密にロックし、】";
+                }
+                const colorLockJa = isColorLocked ? "［🎨 写真1の外壁色・質感を完全固定］" : "";
                 const cameraJa = cameraVal ? `（映像演出：${cameraName} ＆ 35mmレンズ）` : "（35mmレンズによる静止画アングル）";
                 const bgJa = backgroundVal ? `［背景：${backgroundName}］` : "";
                 const decorJa = decor !== 'standard' ? `［演出度：${decorName}］` : "";
-                translationText = `${shapeJa}${lightName}のもとで、美しい外観を描き出します。${eavesName}${windowName}${bgJa}${greeneryJa}${decorJa}${cameraJa}（出力形式: ${targetAIName} / アスペクト比 ${aspect} 用に最適化済）`;
+                translationText = `${shapeJa}${colorLockJa}${lightName}のもとで、美しい外観を描き出します。${eavesName}${windowName}${bgJa}${greeneryJa}${decorJa}${cameraJa}（出力形式: ${targetAIName} / アスペクト比 ${aspect} 用に最適化済）`;
 
             } else if (activeTab === 'transition') {
                 const beforeVal = document.getElementById('beforeRoom').value;
